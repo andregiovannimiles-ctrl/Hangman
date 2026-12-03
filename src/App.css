@@ -27,3 +27,21 @@ button {
   border: 3px solid #7a1230;
   padding: 24px 40px;
 }
+.login {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.login input {
+  padding: 8px 12px;
+  font-size: 1rem;
+  width: 220px;
+}
+.stats {
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 10px;
+}
+.error {
+  color: #a1122a;
+}

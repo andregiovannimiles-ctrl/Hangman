@@ -1,1 +1,43 @@
-services: {hangman: {build: ".", ports: ["5173:5173"], volumes: [".:/app", "/app/node_modules"]}}
+services:
+  # Local DynamoDB database
+  dynamodb-local:
+    image: amazon/dynamodb-local:latest
+    container_name: dynamodb-local
+    command: "-jar DynamoDBLocal.jar -sharedDb -dbPath ./data"
+    user: root
+    working_dir: /home/dynamodblocal
+    ports:
+      - "8000:8000"
+    volumes:
+      - "./docker/dynamodb:/home/dynamodblocal/data"
+
+  # Express API (server folder)
+  api:
+    build: ./server
+    container_name: hangman-api
+    depends_on:
+      - dynamodb-local
+    ports:
+      - "3001:3001"
+    environment:
+      PORT: 3001
+      DYNAMO_ENDPOINT: http://dynamodb-local:8000
+      AWS_REGION: us-east-1
+      AWS_ACCESS_KEY_ID: local
+      AWS_SECRET_ACCESS_KEY: local
+      TABLE_NAME: Players
+
+  # React game (Vite)
+  hangman:
+    build: .
+    container_name: hangman-client
+    depends_on:
+      - api
+    ports:
+      - "5173:5173"
+    environment:
+      # The browser runs on your computer, so it reaches the API through localhost
+      VITE_API_URL: http://localhost:3001
+    volumes:
+      - ".:/app"
+      - "/app/node_modules"

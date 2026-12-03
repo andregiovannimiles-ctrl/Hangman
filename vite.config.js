@@ -7,5 +7,12 @@ export default defineConfig({
     host: '0.0.0.0',
     port: 5173,
     watch: { usePolling: true }
+  },
+  // Settings for the UI unit tests (npm test)
+  test: {
+    environment: 'jsdom',
+    globals: true,
+    setupFiles: './src/setupTests.js',
+    include: ['src/**/*.test.{js,jsx}']
   }
 })

@@ -1,0 +1,5 @@
+node_modules/
+dist/
+docker/dynamodb/
+.DS_Store
+.env

@@ -1,0 +1,59 @@
+{
+  "info": {
+    "name": "Hangman Player API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3001" },
+    { "key": "playerId", "value": "PASTE-PLAYER-ID-HERE" }
+  ],
+  "item": [
+    {
+      "name": "1. GET player by name",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/players?playerName=Andre",
+          "host": ["{{baseUrl}}"],
+          "path": ["players"],
+          "query": [{ "key": "playerName", "value": "Andre" }]
+        }
+      }
+    },
+    {
+      "name": "2. POST new player",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.response.code === 201) {",
+              "  pm.collectionVariables.set('playerId', pm.response.json().playerId);",
+              "}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"playerName\": \"Andre\"\n}" },
+        "url": { "raw": "{{baseUrl}}/players", "host": ["{{baseUrl}}"], "path": ["players"] }
+      }
+    },
+    {
+      "name": "3. PUT player stats",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"wins\": 3,\n  \"losses\": 1\n}" },
+        "url": {
+          "raw": "{{baseUrl}}/players/{{playerId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["players", "{{playerId}}"]
+        }
+      }
+    }
+  ]
+}
